@@ -1313,6 +1313,14 @@
 "연도": 2025,
 "저널": "BMC Oral Health"
 },
+"BMC palliative care": {
+"IF": 3.7,
+"분야": "HEALTH POLICY & SERVICES; HEALTH CARE SCIENCES & SERVICES",
+"사분위": "Q1",
+"상위": 14.8,
+"연도": 2025,
+"저널": "BMC Palliative Care"
+},
 "BMC pediatrics": {
 "IF": 2.3,
 "분야": "PEDIATRICS",
@@ -1760,6 +1768,14 @@
 "상위": 47.5,
 "연도": 2025,
 "저널": "BREAST CANCER RESEARCH AND TREATMENT"
+},
+"Briefings in bioinformatics": {
+"IF": 7.3,
+"분야": "BIOCHEMICAL RESEARCH METHODS; MATHEMATICAL & COMPUTATIONAL BIOLOGY",
+"사분위": "Q1",
+"상위": 4.1,
+"연도": 2025,
+"저널": "BRIEFINGS IN BIOINFORMATICS"
 },
 "British journal of anaesthesia": {
 "IF": 10.3,
@@ -3784,6 +3800,14 @@
 "상위": 21.5,
 "연도": 2025,
 "저널": "EXPERIMENTAL GERONTOLOGY"
+},
+"Experimental hematology & oncology": {
+"IF": 17.5,
+"분야": "HEMATOLOGY; ONCOLOGY",
+"사분위": "Q1",
+"상위": 4.4,
+"연도": 2025,
+"저널": "Experimental Hematology & Oncology"
 },
 "Experimental neurobiology": {
 "IF": 2.4,
