@@ -4713,6 +4713,14 @@
 "연도": 2025,
 "저널": "Infectious Diseases and Therapy"
 },
+"Infectious diseases of poverty": {
+"IF": 7.4,
+"분야": "TROPICAL MEDICINE; PARASITOLOGY; INFECTIOUS DISEASES",
+"사분위": "Q1",
+"상위": 1.8,
+"연도": 2025,
+"저널": "Infectious Diseases of Poverty"
+},
 "Inflammatory bowel diseases": {
 "IF": 5.7,
 "분야": "GASTROENTEROLOGY & HEPATOLOGY",
@@ -7097,6 +7105,14 @@
 "연도": 2025,
 "저널": "Journal of Translational Medicine"
 },
+"Journal of transplantation": {
+"IF": 1.5,
+"분야": "SURGERY",
+"사분위": "Q3",
+"상위": 59.3,
+"연도": 2025,
+"저널": "Journal of Transplantation"
+},
 "Journal of ultrasound": {
 "IF": 1.6,
 "분야": "RADIOLOGY, NUCLEAR MEDICINE & MEDICAL IMAGING",
@@ -8288,6 +8304,14 @@
 "상위": 31.1,
 "연도": 2025,
 "저널": "Obesity Facts"
+},
+"Obesity research & clinical practice": {
+"IF": 2.4,
+"분야": "NUTRITION & DIETETICS; ENDOCRINOLOGY & METABOLISM",
+"사분위": "Q3",
+"상위": 64.5,
+"연도": 2025,
+"저널": "Obesity Research & Clinical Practice"
 },
 "Obstetrics & gynecology science": {
 "IF": 2.5,
