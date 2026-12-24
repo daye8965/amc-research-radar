@@ -271,6 +271,7 @@ def match_releases(papers, cache, today, status, names=None):
 
     for p in papers:
         p.pop("pr", None)
+        p.pop("pr후속", None)
     matched = 0
     for key, v in sorted(new_cache.items()):          # 날짜순 — 같은 논문이면 나중 보도자료가 남는다
         m = manual_for(key, manual)
@@ -278,6 +279,10 @@ def match_releases(papers, cache, today, status, names=None):
             n_manual += 1
             doi = (m.get("doi") or "").strip().lower()
             p = by_doi.get(doi) if doi else None
+            # 본 논문에 딸린 후속 글(답신·편지) — 이미 배포된 연구라는 표시만 하고 실적·배포 논문 수에는 넣지 않는다
+            for x in (m.get("후속doi") or "").lower().split():
+                if x in by_doi:
+                    by_doi[x]["pr후속"] = {"배포일": key.split("|", 1)[0], "보도자료": key.split("|", 1)[1]}
         else:
             p = by_pmid.get(v.get("pmid") or "")
         if not p:

@@ -428,7 +428,7 @@ const SORT_KEYS = {
   // 한글 진료과 → 영어 그대로인 것 → 진료과 없음 순 (그냥 비교하면 영어가 한글보다 앞에 온다)
   dept:  p => { const d = deptKo((p['진료과'] || [])[0] || ''); return (!d ? '2' : /^[가-힣]/.test(d) ? '0' : '1') + d; },
   ai:    p => AI_RANK[p['AI가치']?.['가치']] || 0,
-  pr:    p => p.pr?.['배포일'] || '',
+  pr:    p => (p.pr || p['pr후속'])?.['배포일'] || '',
 };
 function setSort(col) {
   if (sortCol === col) sortAsc = !sortAsc;
@@ -458,6 +458,10 @@ function statCard(key, label, value, color, sub = '') {
     <div class="value" style="color:${color}">${value.toLocaleString()}${sub ? `<span class="sub">${sub}</span>` : ''}</div></button>`;
 }
 function prBadge(p) {
+  // 이미 배포한 연구에 딸린 후속 글 — 표시만 하고 실적에는 세지 않는다 (press_manual.csv의 후속doi)
+  const f = p['pr후속'];
+  if (!p.pr && f) return `<span class="pr 배포" title="${esc(f['보도자료'])}&#10;&#10;본 논문의 보도자료가 이미 나갔습니다. 실적은 본 논문에만 셉니다">📣 배포</span>`
+    + `<div class="td-date" style="margin-top:2px">${ymd(f['배포일'])}<br>후속 글</div>`;
   if (!p.pr) return '';
   const why = prWhy(p);
   return `<span class="pr 배포" title="${esc(p.pr['보도자료'] || '')}${why ? '&#10;&#10;AI 근거: ' + esc(why) : ''}">📣 배포</span>`
@@ -557,7 +561,7 @@ function render() {
         <td>${p['등급'] ? `<span class="tier ${p['등급']}">${p['등급']}</span>` : '<span style="color:var(--muted)">—</span>'}</td>
         <td class="journal">${esc(p['약어'] || p['저널'])}<span class="m${p['IF'] != null ? ' if' : ''}" title="${esc(ifTitle(p))}">${metricLabel(p)}</span></td>
         <td class="td-title"><a href="https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/" target="_blank" rel="noopener">${esc(p['제목'])}</a>${types.length ? `<span class="types">${types.map(esc).join(' · ')}</span>` : ''}
-          ${p.pr ? `<div class="pr-title">📣 ${esc(p.pr['보도자료'])}</div>` : ''}
+          ${p.pr || p['pr후속'] ? `<div class="pr-title">📣 ${esc((p.pr || p['pr후속'])['보도자료'])}</div>` : ''}
           ${showConcl && p['결론'] ? `<div class="concl">${esc(p['결론'])}</div>` : ''}</td>
         <td class="authors">${roles}${roles ? '<br>' : ''}${names}${more}<span class="cnt">저자 ${p['저자수']}명 중 우리 ${p['우리저자수']}명</span></td>
         <td class="dept">${(p['진료과'] || []).slice(0, 2).map(d => esc(deptKo(d))).join('<br>') || '—'}</td>
